@@ -1,0 +1,58 @@
+== Physical Plan ==
+AdaptiveSparkPlan (9)
++- Sort (8)
+   +- Exchange (7)
+      +- HashAggregate (6)
+         +- Exchange (5)
+            +- HashAggregate (4)
+               +- Project (3)
+                  +- Filter (2)
+                     +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [2]: [Primary Type#5, Year#17L]
+Batched: true
+Location: InMemoryFileIndex [file:/C:/Users/Asus/Desktop/Crime_Intelligence/results/cleaned_crimes.parquet]
+PushedFilters: [IsNotNull(Year)]
+ReadSchema: struct<Primary Type:string,Year:bigint>
+
+(2) Filter
+Input [2]: [Primary Type#5, Year#17L]
+Condition : (isnotnull(Year#17L) AND (cast(Year#17L as int) = 2025))
+
+(3) Project
+Output [1]: [Primary Type#5]
+Input [2]: [Primary Type#5, Year#17L]
+
+(4) HashAggregate
+Input [1]: [Primary Type#5]
+Keys [1]: [Primary Type#5]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#3202L]
+Results [2]: [Primary Type#5, count#3203L]
+
+(5) Exchange
+Input [2]: [Primary Type#5, count#3203L]
+Arguments: hashpartitioning(Primary Type#5, 8), ENSURE_REQUIREMENTS, [plan_id=3133]
+
+(6) HashAggregate
+Input [2]: [Primary Type#5, count#3203L]
+Keys [1]: [Primary Type#5]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#3198L]
+Results [2]: [Primary Type#5, count(1)#3198L AS count#3199L]
+
+(7) Exchange
+Input [2]: [Primary Type#5, count#3199L]
+Arguments: rangepartitioning(count#3199L DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=3136]
+
+(8) Sort
+Input [2]: [Primary Type#5, count#3199L]
+Arguments: [count#3199L DESC NULLS LAST], true, 0
+
+(9) AdaptiveSparkPlan
+Output [2]: [Primary Type#5, count#3199L]
+Arguments: isFinalPlan=false
+
+

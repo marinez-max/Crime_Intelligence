@@ -1,0 +1,12 @@
+
+- Download date: 2026-12-19
+- Selected period: 2021-01-01 to 2025-12-31
+- Format: CSV
+- Filename: chicago_crimes.csv
+- File size: 340,516,481 bytes
+- Number of rows processed: 1,211,621
+- Number of columns: 22
+- Processing engine: Apache Spark 3.5.7
+- Execution mode: Local[*]
+- Data loading status: Successful
+- Fields loaded: All 22 original dataset columns
