@@ -683,3 +683,7 @@ The findings also demonstrate the importance of considering data quality, popula
 - `results/task9_hourly_profiles.csv`
 - `results/task9_weekday_profiles.csv`
 - `results/task9_overall_category_shares.csv`
+This project was realized by :
+Benayache Marinez
+Zerrouki Hana
+Zabouche Ikram 
